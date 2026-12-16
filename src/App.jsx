@@ -23,6 +23,7 @@ function App() {
   const progress = useRef(null);
   const [frame, setFrame] = useState(1);
   const [ready, setReady] = useState(false);
+  const activeChapter = [...chapters].reverse().find((chapter) => frame >= chapter.frame) ?? chapters[0];
 
   useEffect(() => {
     // Never block the page on the complete image sequence. The first frame is
