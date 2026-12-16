@@ -1,0 +1,1 @@
+Place frame_001.jpg through frame_038.jpg in this folder. Download the supplied 3d-house-frames.zip and extract it at the repository root; the archive already contains the public/frames/ directory structure.
