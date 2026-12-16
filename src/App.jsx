@@ -22,27 +22,24 @@ function App() {
   const image = useRef(null);
   const progress = useRef(null);
   const [frame, setFrame] = useState(1);
-  const [loaded, setLoaded] = useState(0);
   const [ready, setReady] = useState(false);
-  const activeChapter = [...chapters].reverse().find(c => frame >= c.frame) || chapters[0];
 
   useEffect(() => {
-    let cancelled = false;
+    // Never block the page on the complete image sequence. The first frame is
+    // rendered by the <img> element; the remaining frames warm the browser cache.
+    setReady(true);
     const images = [];
-    let count = 0;
-    for (let i = 1; i <= TOTAL_FRAMES; i++) {
+    for (let i = 2; i <= TOTAL_FRAMES; i++) {
       const img = new Image();
       img.src = framePath(i);
-      img.onload = img.onerror = () => {
-        count += 1;
-        if (!cancelled) {
-          setLoaded(count);
-          if (count === TOTAL_FRAMES) setReady(true);
-        }
-      };
       images.push(img);
     }
-    return () => { cancelled = true; };
+    return () => {
+      images.forEach((img) => {
+        img.onload = null;
+        img.onerror = null;
+      });
+    };
   }, []);
 
   useEffect(() => {
@@ -129,8 +126,6 @@ function App() {
         <h2>It's how<br/><em>you feel.</em></h2>
         <div className="closing-bottom"><span>ARCHITECTURE / INTERIOR / LANDSCAPE</span><a href="#top">BACK TO TOP <ArrowUpRight size={14}/></a></div>
       </section>
-
-      {!ready && <div className="loader"><div className="loader-brand">ATELIER <i>HOUSE</i></div><div className="loader-status">PREPARING THE EXPERIENCE <span>{Math.round(loaded / TOTAL_FRAMES * 100)}%</span></div><div className="loader-bar"><i style={{width: `${loaded / TOTAL_FRAMES * 100}%`}}/></div><p>LOADING FRAME SEQUENCE · {loaded} / {TOTAL_FRAMES}</p></div>}
     </main>
   );
 }
