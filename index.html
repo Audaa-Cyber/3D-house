@@ -36,7 +36,8 @@
 (() => {
   const TOTAL=38, section=document.getElementById('walkthrough');
   const canvas=document.getElementById('frame-canvas'), ctx=canvas.getContext('2d',{alpha:false});
-  const progress=document.getElementById('progress'), label=document.getElementById('frame-label'), count=document.getElementById('frame-count');\n  const beats=[...document.querySelectorAll('.story-beat')];
+  const progress=document.getElementById('progress'), label=document.getElementById('frame-label'), count=document.getElementById('frame-count');
+  const beats=[...document.querySelectorAll('.story-beat')];
   const chapters=[{frame:1,n:'01',title:'A quiet arrival',detail:'Architecture framed by landscape.'},{frame:4,n:'02',title:'Open by design',detail:'A fluid connection between living and dining.'},{frame:12,n:'03',title:'Light, layered',detail:'Warm materials meet expansive glazing.'},{frame:19,n:'04',title:'The outdoors, invited in',detail:'A garden that becomes part of the home.'},{frame:26,n:'05',title:'A change in perspective',detail:'Circulation, texture and quiet detail.'},{frame:37,n:'06',title:'A private retreat',detail:'The final moments of the residence.'}];
   const images=new Array(TOTAL+1), loaded=new Array(TOTAL+1).fill(false);
   let current=0, raf=0, target=1;
@@ -62,6 +63,7 @@
     const rect=section.getBoundingClientRect();
     const p=Math.max(0,Math.min(1,-rect.top/max));
     target=1+Math.round(p*(TOTAL-1));
+    beats.forEach((beat)=>{const r=beat.getBoundingClientRect();beat.classList.toggle('is-active',r.top<innerHeight*.72&&r.bottom>innerHeight*.28)});
     if(loaded[target])draw(target);
     else {for(let d=1;d<TOTAL;d++){const a=target-d,b=target+d;if(a>=1&&loaded[a]){draw(a);break}if(b<=TOTAL&&loaded[b]){draw(b);break}}}
   }
