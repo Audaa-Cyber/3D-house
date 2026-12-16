@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowUpRight, Volume2, VolumeX } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,7 +24,6 @@ function App() {
   const [frame, setFrame] = useState(1);
   const [loaded, setLoaded] = useState(0);
   const [ready, setReady] = useState(false);
-  const [muted, setMuted] = useState(true);
   const activeChapter = [...chapters].reverse().find(c => frame >= c.frame) || chapters[0];
 
   useEffect(() => {
@@ -87,7 +86,6 @@ function App() {
       <div className="topbar">
         <a className="wordmark" href="#top" aria-label="Atelier House home"><span className="mark">A</span><span>ATELIER <i>HOUSE</i></span></a>
         <div className="top-meta"><span>PRIVATE RESIDENCE</span><span className="meta-dot" /><span>ARCHITECTURAL FILM / 2026</span></div>
-        <button className="sound-toggle" onClick={() => setMuted(!muted)} aria-label="Toggle sound"><span>{muted ? <VolumeX size={15}/> : <Volume2 size={15}/>}</span> SOUND {muted ? 'OFF' : 'ON'}</button>
       </div>
 
       <section className="hero" id="top">

@@ -142,3 +142,16 @@ For every future meaningful update, append a dated entry containing:
 - Any remaining issue or next step.
 
 Do not mark a task complete unless it has actually been implemented and verified. Distinguish planned work from completed work, and record failed checks honestly.
+
+
+### 2026-12-17 — Frame integration and local build verification
+
+- Connected to the user's Windows computer through Desktop Commander.
+- Located the extracted source sequence at `C:\\Users\\bintm\\Downloads\\3d house\\From_Klickpin_com-_Steal_these_creative_stretch_routine_tips_everyone_will_ask_you_about_with_beginner-friendly_tips_and_easy_details_and_create_a_frames`.
+- Copied all 38 JPG files into `public/frames/` without renaming or recompressing them.
+- Verified 38 files are present; Pillow inspection confirmed every frame is 720 × 1280 px. Combined source size is approximately 15.4 MB.
+- Installed npm dependencies; audit reported 0 vulnerabilities.
+- Initial `npm run build` completed successfully with Vite 6.4.6.
+- Removed the non-functional sound toggle from `src/App.jsx` and its CSS because no audio playback exists in the project.
+- Added `.gitignore` entries for dependencies, build output, Vercel metadata, environment files and common OS artifacts.
+- Remaining: run a final build after the UI cleanup, commit and push the project changes, create/link the Vercel project and verify its deployment.
